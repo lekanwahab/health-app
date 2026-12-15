@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: health-app-servicemonitor
+  namespace: default    # OR the namespace your app is in
+  labels:
+    release: monitoring   # your kube-prometheus-stack release name
+spec:
+  selector:
+    matchLabels:
+      app: health-app     # ← replace with your real app label
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 5s
+

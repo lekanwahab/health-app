@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: health-app
+  labels:
+    app: health-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: health-app
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app: health-app
+    spec:
+      containers:
+        - name: health-app
+          image: olamilekan22/health-app:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          resources:
+            limits:
+              cpu: 50m
+            requests:
+              cpu: 20m
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: health-app
+spec:
+  type: NodePort
+  selector:
+    app: health-app
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 31754
+
